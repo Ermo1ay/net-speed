@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090909"><meta name="description" content="NET SPEED — бесплатный тест скорости интернет-соединения.">
+<title>NET SPEED — проверка скорости интернета</title>
+<style>
+:root{color-scheme:dark;--bg:#090909;--panel:#141414;--muted:#929292;--red:#ff3038;--line:#292929}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#281012 0%,#0b0b0b 42%,#070707 100%);color:#f5f5f5;font:16px/1.5 Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;min-height:100vh}
+.wrap{max-width:980px;margin:auto;padding:28px 20px 48px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:38px}.brand{font-weight:900;letter-spacing:2px;font-size:25px}.brand span{color:var(--red)}.tag{color:#aaa;font-size:12px;letter-spacing:1.5px}
+.card{background:linear-gradient(145deg,#191919,#101010);border:1px solid #292929;border-radius:24px;padding:clamp(22px,5vw,42px);box-shadow:0 24px 80px #0009}
+.eyebrow{text-align:center;color:#aaa;font-size:12px;letter-spacing:2px}.headline{text-align:center;margin:8px 0 28px;font-size:clamp(24px,4vw,36px);font-weight:800}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:10px 0 22px}.stat{background:#0d0d0d;border:1px solid #262626;border-radius:16px;padding:17px;text-align:center}.stat label{display:block;color:#aaa;font-size:13px;margin-bottom:8px}.value{font-size:clamp(24px,5vw,36px);font-weight:800;font-variant-numeric:tabular-nums}.unit{color:#999;font-size:12px}.red{color:var(--red)}.blue{color:#f1f1f1}.green{color:#f1f1f1}
+.gauge-area{display:flex;justify-content:center;margin:28px 0 22px}.gauge{width:218px;height:218px;border-radius:50%;display:grid;place-items:center;position:relative;background:conic-gradient(var(--red) 0deg,#393939 0deg 360deg);transition:background .2s}.gauge:before{content:"";position:absolute;inset:10px;background:#111;border-radius:50%;border:1px solid #292929}.gauge-inner{position:relative;text-align:center}.gauge-number{font-size:52px;font-weight:900;line-height:1}.gauge-caption{color:#aaa;font-size:12px;letter-spacing:1.5px;margin-top:8px}
+button{border:0;cursor:pointer;font:inherit}.start{display:block;margin:0 auto;background:var(--red);color:white;border-radius:999px;padding:15px 38px;font-weight:850;letter-spacing:1px;box-shadow:0 8px 28px #ff30383b;transition:.2s}.start:hover{transform:translateY(-2px);background:#ff4b52}.start:disabled{opacity:.55;cursor:wait;transform:none}
+.status{text-align:center;color:#aaa;font-size:13px;min-height:22px;margin-top:16px}.details{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}.detail{background:#101010;border:1px solid #252525;border-radius:14px;padding:14px}.detail span{display:block;color:#999;font-size:12px}.detail strong{font-size:17px;font-variant-numeric:tabular-nums}
+.history{margin-top:24px;background:#111;border:1px solid #292929;border-radius:18px;padding:20px}.history-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.history h2{font-size:16px;margin:0}.clear{background:none;color:#aaa;font-size:12px}.history-row{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:8px;padding:10px 0;border-top:1px solid #252525;color:#ccc;font-size:13px}.empty{color:#777;font-size:13px}.note{color:#777;font-size:12px;text-align:center;margin:22px auto 0;max-width:680px}.footer{text-align:center;color:#666;font-size:12px;margin-top:26px}
+@media(max-width:600px){.wrap{padding:18px 13px 34px}.top{margin-bottom:24px}.tag{display:none}.stats{gap:7px}.stat{padding:13px 5px}.details{gap:7px}.detail{padding:11px 8px}.history-row{font-size:11px;grid-template-columns:1fr 1fr 1fr}.history-row span:last-child{display:none}.gauge{width:190px;height:190px}.gauge-number{font-size:45px}}
+</style></head>
+<body><main class="wrap">
+<header class="top"><div class="brand">NET <span>SPEED</span></div><div class="tag">INTERNET CONNECTION TEST</div></header>
+<section class="card">
+<div class="eyebrow">ПРОВЕРКА СОЕДИНЕНИЯ</div><h1 class="headline">Насколько быстрый у тебя интернет?</h1>
+<div class="stats">
+<div class="stat"><label>↓ Загрузка</label><div class="value red" id="download">—</div><div class="unit">Мбит/с</div></div>
+<div class="stat"><label>↑ Отдача</label><div class="value" id="upload">—</div><div class="unit">Мбит/с</div></div>
+<div class="stat"><label>◉ Пинг</label><div class="value" id="ping">—</div><div class="unit">мс</div></div>
+</div>
+<div class="gauge-area"><div class="gauge" id="gauge"><div class="gauge-inner"><div class="gauge-number" id="live">GO</div><div class="gauge-caption" id="phase">НАЧАТЬ ТЕСТ</div></div></div></div>
+<button class="start" id="start">НАЧАТЬ ТЕСТ</button><div class="status" id="status" role="status">Нажми кнопку, чтобы измерить скорость соединения</div>
+<div class="details">
+<div class="detail"><span>Jitter</span><strong id="jitter">— мс</strong></div>
+<div class="detail"><span>Сервер тестирования</span><strong>Cloudflare</strong></div>
+<div class="detail"><span>Тип соединения</span><strong id="connection">Определяется</strong></div>
+</div></section>
+<section class="history"><div class="history-head"><h2>Последние измерения</h2><button class="clear" id="clear">Очистить историю</button></div><div id="history" class="empty">Измерений пока нет</div></section>
+<p class="note">Тест использует инфраструктуру Cloudflare. Результат зависит от Wi-Fi/мобильной сети, нагрузки сети, устройства и расстояния до сервера. Для точности закрой загрузки и повтори тест несколько раз.</p>
+<div class="footer">NET SPEED · Бесплатный онлайн-тест скорости интернета</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const endpoint='https://speed.cloudflare.com';
+let busy=false;
+function fmt(n){return Number.isFinite(n)?(n>=100?Math.round(n):n.toFixed(1)):'—'}
+function setGauge(v,max=500){const deg=Math.max(0,Math.min(360,(v/max)*360));$('gauge').style.background=`conic-gradient(#ff3038 ${deg}deg,#393939 ${deg}deg 360deg)`;}
+function saveHistory(item){let a=[];try{a=JSON.parse(localStorage.getItem('netspeed-history')||'[]')}catch{}a.unshift(item);a=a.slice(0,5);localStorage.setItem('netspeed-history',JSON.stringify(a));renderHistory()}
+function renderHistory(){let a=[];try{a=JSON.parse(localStorage.getItem('netspeed-history')||'[]')}catch{};if(!a.length){$('history').className='empty';$('history').textContent='Измерений пока нет';return}
+$('history').className='';$('history').innerHTML=a.map(x=>`<div class="history-row"><span>${x.date}</span><span>↓ ${x.down} Мбит/с</span><span>↑ ${x.up} Мбит/с</span><span>${x.ping} мс</span></div>`).join('')}
+async function timedFetch(url,options={}){const t=performance.now();const r=await fetch(url,options);if(!r.ok)throw Error('Сервер тестирования вернул ошибку');return {r,ms:performance.now()-t}}
+async function pingTest(){let times=[];for(let i=0;i<5;i++){const {r,ms}=await timedFetch(`${endpoint}/__down?bytes=0&cache=${Math.random()}`);await r.arrayBuffer();times.push(ms)}times.sort((a,b)=>a-b);return {ping:times[2],jitter:Math.max(...times)-Math.min(...times)}}
+async function downloadTest(bytes){const {r,ms}=await timedFetch(`${endpoint}/__down?bytes=${bytes}&cache=${Math.random()}`);const data=await r.arrayBuffer();const elapsed=(performance.now()- (performance.now()-ms)); // timing is recalculated below
+return data.byteLength}
+async function measureDownload(bytes){const start=performance.now();const {r}=await timedFetch(`${endpoint}/__down?bytes=${bytes}&cache=${Math.random()}`);const data=await r.arrayBuffer();const sec=(performance.now()-start)/1000;return data.byteLength*8/sec/1e6}
+async function measureUpload(bytes){const data=new Uint8Array(bytes);const start=performance.now();const r=await fetch(`${endpoint}/__up?cache=${Math.random()}`,{method:'POST',body:data,headers:{'Content-Type':'application/octet-stream'}});if(!r.ok)throw Error('Не удалось выполнить тест отдачи');await r.text().catch(()=>{});const sec=(performance.now()-start)/1000;return bytes*8/sec/1e6}
+async function run(){if(busy)return;busy=true;$('start').disabled=true;$('start').textContent='ТЕСТИРОВАНИЕ…';$('status').textContent='Проверяем задержку соединения…';$('phase').textContent='PING';$('live').textContent='…';setGauge(0);
+try{
+const p=await pingTest();$('ping').textContent=fmt(p.ping);$('jitter').textContent=fmt(p.jitter)+' мс';
+$('status').textContent='Измеряем скорость загрузки…';$('phase').textContent='DOWNLOAD';
+let down=0;for(const size of [1e6,5e6,10e6]){down=await measureDownload(size);$('live').textContent=fmt(down);$('download').textContent=fmt(down);setGauge(down); }
+$('status').textContent='Измеряем скорость отдачи…';$('phase').textContent='UPLOAD';let up=0;for(const size of [1e6,5e6]){up=await measureUpload(size);$('live').textContent=fmt(up);$('upload').textContent=fmt(up);setGauge(up);}
+$('live').textContent='✓';$('phase').textContent='ГОТОВО';$('status').textContent='Тест завершён. Для более точного результата повтори измерение.';
+const c=navigator.connection;$('connection').textContent=c?(c.effectiveType||'Определено'):'Авто';saveHistory({date:new Date().toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}),down:fmt(down),up:fmt(up),ping:fmt(p.ping)});
+}catch(e){$('live').textContent='!';$('phase').textContent='ОШИБКА';$('status').textContent='Не удалось выполнить тест: '+(e.message||'проверь подключение и повтори');}
+finally{busy=false;$('start').disabled=false;$('start').textContent='ПОВТОРИТЬ ТЕСТ';}}
+$('start').addEventListener('click',run);$('clear').addEventListener('click',()=>{localStorage.removeItem('netspeed-history');renderHistory()});renderHistory();
+const c=navigator.connection;if(c)$('connection').textContent=c.effectiveType||'Авто';
+</script></body></html>
