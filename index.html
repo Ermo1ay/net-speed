@@ -8,7 +8,7 @@
 <style>
 :root{color-scheme:dark;--bg:#090909;--panel:#151515;--muted:#999;--red:#ff3038;--line:#292929}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#281012 0%,#0b0b0b 42%,#070707 100%);color:#f5f5f5;font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;min-height:100vh}
-.wrap{max-width:980px;margin:auto;padding:26px 18px 46px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}.brand{font-weight:1000;letter-spacing:2px;font-size:clamp(28px,6vw,42px);position:relative;display:inline-flex;align-items:center;gap:8px;isolation:isolate;margin:22px 0 8px;filter:drop-shadow(0 5px 5px #000)}
+.wrap{max-width:980px;margin:auto;padding:26px 18px 46px}.brand-art{display:block;width:min(100%,760px);height:auto;object-fit:contain;margin:0 auto 20px;filter:drop-shadow(0 8px 18px #ff1b2b30)}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}.brand{font-weight:1000;letter-spacing:2px;font-size:clamp(28px,6vw,42px);position:relative;display:inline-flex;align-items:center;gap:8px;isolation:isolate;margin:22px 0 8px;filter:drop-shadow(0 5px 5px #000)}
 .brand .net-word{position:relative;display:inline-block;color:#e9f1f8;text-shadow:0 2px 0 #9aa8b5,0 4px 0 #58616a,0 7px 10px #000,0 0 12px #fff5}
 .brand .net-word:before{content:"";position:absolute;width:48px;height:43px;left:8px;top:-47px;background:linear-gradient(112deg,#6e0008 0%,#d20b1d 22%,#ff3442 42%,#9c0010 68%,#520008 100%);border-radius:80% 18% 8% 12%;transform:rotate(-19deg) skewY(-5deg);box-shadow:inset 5px 3px 8px #ff9aa055,inset -7px -8px 10px #310006,0 5px 8px #000b;z-index:2}
 .brand .net-word:after{content:"";position:absolute;width:55px;height:13px;left:-1px;top:-10px;background:linear-gradient(180deg,#fff 0%,#f7f4ed 42%,#c9c4bd 100%);border-radius:20px 16px 13px 10px;transform:rotate(-9deg);box-shadow:inset 0 3px 3px #fff,0 3px 5px #000a;z-index:3}
@@ -33,7 +33,7 @@ footer{text-align:center;color:#666;font-size:12px;margin-top:24px}
 @media(max-width:600px){.wrap{padding:18px 12px 35px}.tag{display:none}.stats{gap:6px}.stat{padding:12px 3px}.details{gap:6px}.detail{padding:10px 7px}.gauge{width:184px;height:184px}.gauge-number{font-size:43px}.history-row{font-size:10px}}
 </style></head>
 <body><main class="wrap">
-<header class="top"><div class="brand" aria-label="NET SPEED"><span class="net-word">NET</span><span class="speed-word">SPEED</span><span class="brand-snow" aria-hidden="true"></span></div><div class="tag">INTERNET CONNECTION TEST</div></header>
+<header class="top"><img class="brand-art" src="./net-speed-santa-header.png" alt="NET SPEED с объёмной шапкой Деда Мороза"></header>
 <section class="card">
 <div class="eyebrow">ПРОВЕРКА СОЕДИНЕНИЯ</div><h1 class="headline">Насколько быстрый у тебя интернет?</h1>
 <div class="stats">
